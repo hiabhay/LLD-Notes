@@ -92,7 +92,8 @@ public:
         for (Account* acc : accounts) {
             acc->deposit(1000);
 
-            //Checking account type explicitly
+            // Checking account type explicitly
+            // The typeid operator in C++ is used for Run-Time Type Information (RTTI), allowing a program to determine the type of an object or expression at runtime
             if (typeid(*acc) == typeid(FixedTermAccount)) {
                 cout << "Skipping withdrawal for Fixed Term Account.\n";
             } else {

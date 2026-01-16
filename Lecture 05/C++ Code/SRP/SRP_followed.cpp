@@ -1,3 +1,5 @@
+// Basically the idea is that create a parent class and for all other functionality, create classes of its own and pass the reference of the parent class to it 
+
 #include <iostream>
 #include <vector>
 

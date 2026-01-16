@@ -1,3 +1,5 @@
+// For each new functionality create a class, and to use that fiunctionality, create a pointer ref of the parent class and make an object of the desired functionality, then pass the reference of the absolute parent class (On whom you want the functionality).
+
 #include <iostream>
 #include <vector>
 
