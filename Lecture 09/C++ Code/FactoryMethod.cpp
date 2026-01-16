@@ -1,3 +1,5 @@
+// Multiple factories are made and the type of factory is chosen to initialize using polymorphism and then the same factory is called passing the parameters
+
 #include <iostream>
 
 using namespace std;

@@ -1,3 +1,5 @@
+// Because DocumentRendered has "has-a" relationship with Document class and Persistence class (i.e., it contains their reference inside itself), therefore the client is expected to send a reference of the document and the desired storage object to the DocumentEditor and hence client also has "has-a" relationship with the Document and Persistence class).
+
 #include <iostream>
 #include <vector>
 #include <string>
