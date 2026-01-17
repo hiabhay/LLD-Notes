@@ -303,3 +303,16 @@ int main() {
     delete notificationEngine;
     return 0;
 }
+
+// FLOW
+// main
+//  → NotificationService created
+//  → Observers registered
+//  → Strategies added
+//  → Notification created
+//  → Notification decorated
+//  → NotificationService.sendNotification
+//  → Observable.setNotification
+//  → Observable.notifyObservers
+//  → Logger.update → print
+//  → NotificationEngine.update → send via strategies
