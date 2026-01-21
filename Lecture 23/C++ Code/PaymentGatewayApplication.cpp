@@ -1,3 +1,15 @@
+//Steps for UML:
+// 1. Create a payment request class(Model class).
+// 2. Create a temporary Banking System class including Paytm and razorpay (inherits), but this is not in our code, this is the actual banking system provided by to us.
+// 3. Create a Payment Gateway class that has  proxy object that talks to the banking system, also has the payment request object.
+// 4. Create a template method called processPayment in Payment Gateway class (contains - initiate(), validate(), confirm())
+// 5. Create a Paytm and razorpay gateways (inherits Payment gateway class)
+// 6. Create a protected proxy class for retries.
+// 7. Create a factory class to create Paytm or Razorpay gateway.
+// 8. Create a payment service class that actually interacts with Payment Gateway.
+// 9. Create a controller class (single entry point for the gateway).
+
+
 #include <iostream>
 #include <string>
 #include <cstdlib>
