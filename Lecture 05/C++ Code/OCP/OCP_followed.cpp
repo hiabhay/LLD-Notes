@@ -1,4 +1,4 @@
-// For each new functionality create a class, and to use that fiunctionality, create a pointer ref of the parent class and make an object of the desired functionality, then pass the reference of the absolute parent class (On whom you want the functionality).
+// For each new functionality create a class, and to use that functionality, create a pointer ref of the parent class and make an object of the desired functionality, then pass the reference of the absolute parent class (On whom you want the functionality).
 
 #include <iostream>
 #include <vector>
@@ -62,9 +62,6 @@ public:
 
 //Abstract class
 class Persistence {
-private:
-    ShoppingCart* cart;
-
 public:
     virtual void save(ShoppingCart* cart) = 0; // Pure virtual function
 };

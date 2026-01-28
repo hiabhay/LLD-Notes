@@ -63,6 +63,9 @@ enum StrategyType {
     FLAT,
     PERCENT,
     PERCENT_WITH_CAP
+    // enum is a named set of constants.
+    // How it’s used
+    // StrategyType type = StrategyType::FLAT;
 };
 
 // ----------------------------
@@ -71,9 +74,17 @@ enum StrategyType {
 class DiscountStrategyManager {
 private:
     static DiscountStrategyManager* instance;
+
+    //Constructor
     DiscountStrategyManager() {}
+
+    // Disable Copy Constructor, If copying were allowed: You could create multiple instances
     DiscountStrategyManager(const DiscountStrategyManager&) = delete;
+
+    // Disable Assignment Operator
     DiscountStrategyManager& operator=(const DiscountStrategyManager&) = delete;
+
+    // The private constructor prevents object creation, while deleting the copy constructor and assignment operator ensures the singleton cannot be duplicated even accidentally or through future code changes.
 public:
     static DiscountStrategyManager* getInstance() {
         if (!instance) {
@@ -463,3 +474,75 @@ int main() {
 
     return 0;
 }
+
+// Cart
+//  └── Coupons (chain)
+//        └── Each coupon uses a Discount Strategy
+
+// Flow
+// Program starts → main() is executed
+
+// CouponManager::getInstance() is called
+// → Singleton CouponManager object is created
+
+// Coupons are created and registered in order
+// → SeasonalOffer
+// → LoyaltyDiscount
+// → BulkPurchaseDiscount
+// → BankingCoupon
+
+// While creating each coupon
+// → DiscountStrategyManager::getInstance() is called
+// → Appropriate DiscountStrategy object is created and stored inside coupon
+
+// Coupons are linked into a chain
+// → SeasonalOffer → LoyaltyDiscount → BulkPurchaseDiscount → BankingCoupon
+
+// Products are created
+// → Jacket, Smartphone, Jeans, Headphones
+
+// Cart object is created
+// → totals initialized to 0
+
+// Products are added to cart one by one
+// → Each add creates a CartItem
+// → originalTotal and currentTotal are updated
+
+// Cart user context is set
+// → loyalty member = true
+// → payment bank = "ABC"
+
+// Original cart total is printed
+
+// getApplicable(cart) is called
+// → CouponManager traverses chain
+// → Calls isApplicable(cart) on each coupon
+// → Names of applicable coupons are collected
+
+// Applicable coupon names are printed
+
+// applyAll(cart) is called
+// → CouponManager starts from chain head
+
+// SeasonalOffer.applyDiscount() runs
+// → Calculates clothing subtotal
+// → Applies percentage discount
+// → Updates cart total
+
+// Control moves to LoyaltyDiscount
+// → Applies percentage discount on current total
+// → Updates cart total
+
+// Control moves to BulkPurchaseDiscount
+// → Applies flat discount
+// → Updates cart total
+
+// Control moves to BankingCoupon
+// → Applies percentage-with-cap discount
+// → Updates cart total
+
+// Final cart total is returned from applyAll
+
+// Final cart total is printed
+
+// Program ends
