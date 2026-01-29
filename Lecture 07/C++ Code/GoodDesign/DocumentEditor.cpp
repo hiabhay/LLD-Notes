@@ -1,5 +1,13 @@
 // Because DocumentRendered has "has-a" relationship with Document class and Persistence class (i.e., it contains their reference inside itself), therefore the client is expected to send a reference of the document and the desired storage object to the DocumentEditor and hence client also has "has-a" relationship with the Document and Persistence class).
 
+// Inheritance arrows point to the base class; association arrows point to the referenced class; composition and aggregation have the diamond on the owner side.
+
+// Inheritance: Child ─────▷ Parent
+// Association: Holder ─────► Referenced class
+// Aggregation: Owner ◇────── Part
+// Composition: Owner ◆────── Part
+
+
 #include <iostream>
 #include <vector>
 #include <string>
