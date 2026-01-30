@@ -1,3 +1,5 @@
+// Certain objects must always be used together. Not optionally. Always together. If you choose one thing, the others must come from the same family.
+
 #include <iostream>
 
 using namespace std;

@@ -10,6 +10,10 @@ private:
         cout << "Singleton Constructor called" << endl;
     }
 
+    // Keep Copy and assignment operators off.
+    Singleton(const Singleton&) = delete;
+    Singleton& operator=(const Singleton&) = delete;
+
 public:
     static Singleton* getInstance() {
         if(instance == nullptr) {

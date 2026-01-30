@@ -1,3 +1,7 @@
+// The Strategy pattern suggests that you take a class that does something specific in a lot of different ways and extract all of these algorithms into separate classes called strategies.
+
+// “Vary behavior independently from the class that uses it.”
+
 #include <iostream>
 using namespace std;
 
@@ -70,6 +74,7 @@ public:
 // --- Robot Base Class ---
 class Robot {
 protected:
+    // Strategy is just holding a reference, but that converts behavior from code into configuration.
     WalkableRobot* walkBehavior;
     TalkableRobot* talkBehavior;
     FlyableRobot* flyBehavior;
