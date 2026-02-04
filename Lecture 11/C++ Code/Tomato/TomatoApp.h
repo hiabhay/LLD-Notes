@@ -22,6 +22,10 @@ public:
         initializeRestaurants();
     }
 
+    // Orchestrator handles user-driven workflows
+    // Manager handles business rules & storage
+    // Entity stays clean
+
     void initializeRestaurants() {
         Restaurant* restaurant1 = new Restaurant("Bikaner", "Delhi");
         restaurant1->addMenuItem(MenuItem("P1", "Chole Bhature", 120));

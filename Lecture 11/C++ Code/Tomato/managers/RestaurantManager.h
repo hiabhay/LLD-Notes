@@ -1,3 +1,17 @@
+// In LLD, a Manager is a service / coordination layer whose job is to:
+// 1. Own collections of entities
+// 2. Enforce business rules around those entities
+// 3. Provide use-case level APIs
+// 4. Coordinate between multiple domain objects
+//  - Not primarily for “newing” objects
+//  - For managing lifecycle, consistency, and workflows
+
+// When to create a manager? Any one is true:
+// 1. You manage many instances
+// 2. Business rules span multiple entities (e.g. “A restaurant can only accept orders if it’s open AND has delivery partners available.” : This dosen't belong to either restaurant or order)
+
+// Managers and Orchestrators are often singletons because: They represent system-wide coordination and state, not domain data.
+
 #ifndef RESTAURANT_MANAGER_H
 #define RESTAURANT_MANAGER_H
 
